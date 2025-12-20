@@ -21,12 +21,10 @@ int main(void){
         "(Press ESC back to the main page)"
     
     };
+
     int winwin;
 
-
     int ch;
-    int row, col;
-    int startx, starty, width, height;
     WINDOW *win;
     
     initscr();
@@ -36,15 +34,10 @@ int main(void){
     raw();
     //cbreak(); // raw() for passing CTRL-C to terminate the program
     noecho(); // prevent unnescessary echoing while taking user input
-    getmaxyx(stdscr, row, col);
 
-
-    height = 24;
-    width = 50;
-    starty = (row - height)/2;// > 0 ? (row - height)/2 : row/2;
-    startx = (col - width)/2;// > 0 ? (row - width)/2 : row/2;
+    //getmaxyx(stdscr, row, col);
     
-    win = newwin(height, width, starty, startx); 
+    win = newwin(winHeight, winWidth, WORLDY, WORLDX); 
     
     if(win == NULL){
 		endwin(); // Clean up ncurses environment before exiting
@@ -65,8 +58,8 @@ int main(void){
     do {
         werase(win);
 
-        mvprintw(row/2, (col-strlen(mesg[0]))/2, "%s", mesg[0]);
-        mvprintw(row/2 + 1, (col-strlen(mesg[1]))/2, "%s", mesg[1]);
+        mvprintw((WORLDY + winHeight)/2, ((WORLDX + winWidth)-strlen(mesg[0]))/2, "%s", mesg[0]);
+        mvprintw((WORLDY + winHeight)/2 + 1, ((WORLDX + winWidth)-strlen(mesg[1]))/2, "%s", mesg[1]);
         wborder(win, '|','|','-','-','/','\\','\\','/');
         
         wrefresh(win);
@@ -80,6 +73,7 @@ int main(void){
             wrefresh(win);
 
             // game start
+            reset();
             drawTheMaze(win, maze, MAX_MAZE_COL, MAX_MAZE_ROW);
 
             winwin = 0;
@@ -92,15 +86,14 @@ int main(void){
             }
 
             if(winwin){
-
-
+                
                 werase(win);
                 wborder(win, '|','|','-','-','/','\\','\\','/');
                 wrefresh(win);
 
 
-                mvprintw(row/2, (col-strlen(mesg[2]))/2, "%s", mesg[2]);
-                mvprintw(row/2 + 1, (col-strlen(mesg[3]))/2, "%s", mesg[3]);
+                mvprintw((WORLDY + winHeight)/2, ((WORLDX + winWidth)-strlen(mesg[2]))/2, "%s", mesg[2]);
+                mvprintw((WORLDY + winHeight)/2 + 1, ((WORLDX + winWidth)-strlen(mesg[3]))/2, "%s", mesg[3]);
 
                 while ((ch=getch()) != ESC);
 

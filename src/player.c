@@ -4,9 +4,12 @@
 
 
 void movePLY(int xpos, int ypos, int dx, int dy){
-    addch(' ');
+    if(isExit(xpos, ypos) && !carryKey){
+        addch(EXIT);
+    }
+    else addch(PATH);
     move(xpos, ypos);
-    mvaddch(xpos + dx, ypos + dy, 'o');
+    mvaddch(xpos + dx, ypos + dy, PLAYER);
     move(xpos + dx, ypos + dy);
 }
 
@@ -17,6 +20,8 @@ int UDPLY(int ch){
     
     int xpos, ypos;
     getyx(stdscr, xpos, ypos);
+
+    isKey(xpos, ypos);
 
     switch (ch) {
         case 'w':
@@ -37,8 +42,8 @@ int UDPLY(int ch){
 
     getyx(stdscr, xpos, ypos);
 
-    if(isExit(xpos, ypos)) {
-        addch(' ');
+    if(isExit(xpos, ypos) && carryKey) {
+        addch(PATH);
         endGame = 1;
     }
 
