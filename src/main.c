@@ -17,7 +17,7 @@ int main(void){
     char mesg[][MAX_MASSAGE_LENGTH] = {
         "THE MAZE",
         "(Press ENTER to start)",
-        "Congradulation !!!",
+        "Congratulation !!!",
         "(Press ESC back to the main page)"
     
     };
