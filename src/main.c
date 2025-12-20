@@ -18,11 +18,12 @@ int main(void){
         "THE MAZE",
         "(Press ENTER to start)",
         "Congratulation !!!",
-        "(Press ESC back to the main page)"
-    
+        "(Press ESC back to the main page)",
+        "You used up all the energy!",
+        "         "
     };
 
-    int winwin;
+    int end;
 
     int ch;
     WINDOW *win;
@@ -73,27 +74,41 @@ int main(void){
             wrefresh(win);
 
             // game start
-            reset();
+            resetM();
+            resetPLY();
             drawTheMaze(win, maze, MAX_MAZE_COL, MAX_MAZE_ROW);
 
-            winwin = 0;
+            end = 0;
+            mvprintw((WORLDY + MAX_MAZE_ROW) + 1, WORLDX + 1, "ENE: %d", energy);
 
             while ((ch=getch()) != ESC){
 
-                winwin = UDPLY(ch);
-                if(winwin) break;
+                mvprintw((WORLDY + MAX_MAZE_ROW) + 1, WORLDX + 1, "%s", mesg[5]); // clear previous message
+                mvprintw((WORLDY + MAX_MAZE_ROW) + 1, WORLDX + 1, "ENE: %d", energy);
+
+                end = UDPLY(ch);
+                if(end != 0) break;
  
             }
 
-            if(winwin){
+            if(end != 0){
                 
-                werase(win);
-                wborder(win, '|','|','-','-','/','\\','\\','/');
-                wrefresh(win);
+                if(end == 1){
+                    werase(win);
+                    wborder(win, '|','|','-','-','/','\\','\\','/');
+                    wrefresh(win);
 
+                    mvprintw((WORLDY + winHeight)/2, ((WORLDX + winWidth)-strlen(mesg[2]))/2, "%s", mesg[2]);
+                    mvprintw((WORLDY + winHeight)/2 + 1, ((WORLDX + winWidth)-strlen(mesg[3]))/2, "%s", mesg[3]);
 
-                mvprintw((WORLDY + winHeight)/2, ((WORLDX + winWidth)-strlen(mesg[2]))/2, "%s", mesg[2]);
-                mvprintw((WORLDY + winHeight)/2 + 1, ((WORLDX + winWidth)-strlen(mesg[3]))/2, "%s", mesg[3]);
+                }
+
+                else if (end == -1){
+                    // freeze message
+                    mvprintw((WORLDY + MAX_MAZE_ROW) + 1, WORLDX + 1, "%s", mesg[4]);
+                    mvprintw((WORLDY + MAX_MAZE_ROW) + 2, WORLDX + 1, "%s", mesg[3]);
+                }
+
 
                 while ((ch=getch()) != ESC);
 

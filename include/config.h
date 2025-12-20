@@ -25,12 +25,13 @@
 #define PLAYER 'o'
 
 // player config
-#define PINIX 1
-#define PINIY 1
+#define PINIX 2
+#define PINIY 2
 #define EPOSX 18
 #define EPOSY 18
 #define KPOSX 10
 #define KPOSY 10
+#define MAX_ENERGY 100
 
 
 #endif

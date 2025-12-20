@@ -6,7 +6,7 @@
 extern char maze[MAX_MAZE_ROW][MAX_MAZE_COL];
 extern int carryKey; 
 
-void reset();
+void resetM();
 void drawTheMaze(WINDOW *win, char maze[MAX_MAZE_ROW][MAX_MAZE_COL], int lenx, int leny);
 int isCollision(int xpos, int ypos);
 int isExit(int xpos, int ypos);
